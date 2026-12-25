@@ -1,0 +1,4 @@
+# AstoCAD/FreeCAD automatic backup files
+*.FCBak
+# Unpacked copies of .FCStd files
+case/
