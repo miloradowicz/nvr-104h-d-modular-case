@@ -13,9 +13,10 @@ def frame(p,w=W): return p.difference(p.buffer(-w,join_style='mitre'))
 def arc(cx,cy,r,a,b,n=96): return [(cx+r*math.cos(math.radians(a+(b-a)*i/n)),cy+r*math.sin(math.radians(a+(b-a)*i/n))) for i in range(n+1)]
 
 def lan():
-    jack=Polygon([(5,5.5),(19,5.5),(19,15),(16,15),(16,17.5),(14,17.5),(14,19.5),(10,19.5),(10,17.5),(8,17.5),(8,15),(5,15)])
-    pins=U([box(x-.9,5,x+.9,10) for x in (8.5,12,15.5)])
-    return U([rrect(1.5,2,22.5,22.5,2).difference(jack),pins])
+    # RJ45 jack face as an outline (same stroke and rounding as hdmi/vga), 4 contact pins hanging from the top
+    o=Polygon([(1,4),(23,4),(23,15.5),(18.5,15.5),(18.5,18.5),(15,18.5),(15,21),(9,21),(9,18.5),(5.5,18.5),(5.5,15.5),(1,15.5)])
+    pins=U([rrect(x-.9,5,x+.9,10.5,.3) for x in (6.5,10.2,13.8,17.5)])
+    return U([frame(rnd(o,.6)),pins])
 def hdmi():
     o=rnd(Polygon([(1,6.5),(23,6.5),(23,13.5),(19,17.5),(5,17.5),(1,13.5)]),.8)
     return U([frame(o),rrect(5.5,10,18.5,12.2,.6)])
